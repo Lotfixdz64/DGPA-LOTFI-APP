@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DGPA — Espace DG</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=IBM+Plex+Mono:wght@400;500&display=swap');
+:root{
+  --ink:#0D1B0F;--ink2:#1F3522;--ink3:#2D6A4F;
+  --sage:#52796F;--mist:#84A98C;--foam:#CAD2C5;
+  --paper:#F4F1EC;--cream:#FAFAF7;--snow:#FFFFFF;
+  --gold:#C9952A;--gold2:#D4A017;--gold3:#F5DEB3;
+  --red:#7F1D1D;--red2:#DC2626;--red3:#FEE2E2;
+  --amber:#78350F;--amber2:#D97706;--amber3:#FEF3C7;
+  --blue:#1E3A5F;--blue2:#2563EB;--blue3:#DBEAFE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;font-family:'IBM Plex Sans',sans-serif;font-size:13px;background:var(--cream);color:var(--ink)}
+.app{display:flex;flex-direction:column;height:100vh}
+
+/* TOPBAR */
+.top{height:52px;background:var(--ink);display:flex;align-items:center;gap:0;border-bottom:2px solid var(--gold);flex-shrink:0}
+.top-logo{width:220px;display:flex;align-items:center;justify-content:center;gap:9px;border-right:1px solid rgba(255,255,255,.08);height:100%;flex-shrink:0}
+.top-emblem{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:var(--gold2)}
+.top-brand-title{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--snow);line-height:1.2}
+.top-brand-sub{font-size:9px;color:rgba(255,255,255,.35);text-transform:uppercase;letter-spacing:1.2px}
+.top-clock{font-family:'IBM Plex Mono',monospace;font-size:11px;color:rgba(255,255,255,.45);margin-left:18px}
+.top-sp{flex:1}
+.top-urg{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;background:rgba(220,38,38,.2);color:#FCA5A5;cursor:pointer;display:flex;align-items:center;gap:5px;margin-right:8px;transition:background .15s}
+.top-urg:hover{background:rgba(220,38,38,.3)}
+.top-urg-dot{width:7px;height:7px;border-radius:50%;background:var(--red2);animation:p 1.2s ease-in-out infinite}
+@keyframes p{0%,100%{opacity:1}50%{opacity:.3}}
+.top-profile{display:flex;align-items:center;gap:8px;padding:0 16px;cursor:default}
+.top-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--ink3),var(--mist));border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:12px;color:var(--gold3)}
+.top-pname{font-size:12px;font-weight:500;color:rgba(255,255,255,.85)}
+.top-prole{font-size:9px;color:rgba(255,255,255,.38)}
+
+/* LAYOUT */
+.body{display:flex;flex:1;overflow:hidden}
+.sb{width:220px;background:var(--ink2);overflow-y:auto;flex-shrink:0;display:flex;flex-direction:column}
+.main{flex:1;overflow-y:auto;padding:24px}
+
+/* SIDEBAR */
+.sb-sec{padding:16px 10px 6px}
+.sb-lbl{font-size:9px;font-weight:600;color:rgba(255,255,255,.22);text-transform:uppercase;letter-spacing:1.8px;padding:0 8px;margin-bottom:4px}
+.nav{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:6px;cursor:pointer;color:rgba(255,255,255,.5);font-size:12px;font-weight:400;transition:all .15s;position:relative;margin-bottom:1px}
+.nav:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.88)}
+.nav.on{background:rgba(212,160,23,.13);color:var(--gold3);font-weight:500}
+.nav.on::before{content:'';position:absolute;left:0;top:4px;bottom:4px;width:2px;background:var(--gold2);border-radius:0 2px 2px 0}
+.nav svg{width:14px;height:14px;flex-shrink:0;opacity:.55}
+.nav.on svg,.nav:hover svg{opacity:1}
+.nb{margin-left:auto;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px}
+.nb-r{background:rgba(220,38,38,.25);color:#FCA5A5}
+.nb-a{background:rgba(217,119,6,.25);color:#FCD34D}
+.nb-b{background:rgba(37,99,235,.25);color:#93C5FD}
+.sb-div{height:1px;background:rgba(255,255,255,.05);margin:6px 10px}
+.sb-bot{margin-top:auto;padding:12px 10px}
+.sb-card{background:rgba(212,160,23,.08);border:1px solid rgba(212,160,23,.18);border-radius:8px;padding:11px 13px}
+.sb-card-name{font-family:'Playfair Display',serif;font-size:12px;color:var(--gold3);font-weight:600;margin-bottom:2px}
+.sb-card-role{font-size:9px;color:rgba(255,255,255,.3);line-height:1.5}
+.sb-mini{display:flex;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid rgba(255,255,255,.05)}
+.sb-mini-v{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:500;color:var(--gold2);text-align:center}
+.sb-mini-l{font-size:8px;color:rgba(255,255,255,.28);text-transform:uppercase;letter-spacing:.6px;text-align:center}
+
+/* PAGE */
+.ph{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:22px}
+.pt{font-family:'Playfair Display',serif;font-size:24px;font-weight:600;color:var(--ink);line-height:1}
+.ps{font-size:11px;color:var(--sage);margin-top:4px}
+.pa{display:flex;gap:7px;align-items:center;flex-shrink:0}
+
+/* BUTTONS */
+.btn{padding:8px 16px;border-radius:7px;border:none;font-family:'IBM Plex Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:5px}
+.btn-p{background:var(--ink2);color:var(--gold3)}.btn-p:hover{background:var(--ink3)}
+.btn-r{background:var(--red2);color:#fff}.btn-r:hover{filter:brightness(.9)}
+.btn-g{background:transparent;color:var(--ink2);border:1.5px solid var(--foam)}.btn-g:hover{background:var(--foam)}
+.btn-sm{padding:5px 10px;font-size:11px}
+
+/* CARDS */
+.card{background:var(--snow);border:1px solid var(--foam);border-radius:11px;overflow:hidden;margin-bottom:14px}
+.ch{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--foam);gap:8px}
+.ct{font-family:'Playfair Display',serif;font-size:14px;font-weight:600;color:var(--ink);flex:1}
+.cs{font-size:10px;color:var(--mist);margin-top:1px}
+
+/* KPIs */
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kc{background:var(--snow);border-radius:10px;padding:17px 19px;border:1px solid var(--foam);position:relative;overflow:hidden}
+.kc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--kcc,var(--ink3))}
+.kc.r{--kcc:var(--red2)}.kc.a{--kcc:var(--amber2)}.kc.b{--kcc:var(--blue2)}.kc.g{--kcc:#16A34A}
+.kv{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;color:var(--ink);line-height:1}
+.kl{font-size:10px;font-weight:500;color:var(--sage);text-transform:uppercase;letter-spacing:.7px;margin-top:4px}
+.ks{font-size:10px;color:var(--mist);margin-top:3px}
+
+/* TABLE */
+.tbl{width:100%;border-collapse:collapse}
+.tbl th{padding:9px 14px;text-align:left;font-size:9px;font-weight:600;color:var(--sage);text-transform:uppercase;letter-spacing:.8px;border-bottom:1px solid var(--foam);white-space:nowrap;background:#FAFAF8}
+.tbl td{padding:11px 14px;border-bottom:1px solid #F8F8F5;font-size:12px;vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#FAFFF8}
+.emp{padding:40px;text-align:center;color:var(--mist);font-size:12px}
+
+/* BADGES */
+.bdg{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.b-u{background:var(--red3);color:var(--red)}.b-h{background:var(--amber3);color:var(--amber)}
+.b-n{background:var(--blue3);color:var(--blue2)}.b-b{background:var(--foam);color:var(--sage)}
+.b-nw{background:#DBEAFE;color:#1E40AF}.b-en{background:#FEF3C7;color:#92400E}
+.b-cl{background:#D1FAE5;color:#064E3B}.b-at{background:#EDE9FE;color:#4C1D95}
+
+/* URGENCES */
+.uc{border-left:4px solid var(--ucl,var(--sage));background:var(--snow);border-radius:8px;padding:13px 15px;margin-bottom:9px;display:flex;align-items:flex-start;gap:12px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.uc.crit{--ucl:var(--red2)}.uc.hau{--ucl:var(--amber2)}.uc.nor{--ucl:var(--blue2)}
+.up{width:9px;height:9px;border-radius:50%;background:var(--ucl);flex-shrink:0;margin-top:4px;animation:p 1.3s ease-in-out infinite}
+.ut{font-weight:600;font-size:12px;color:var(--ink);margin-bottom:3px}
+.um{font-size:10px;color:var(--sage)}
+
+/* PROGRESS */
+.pb{height:4px;background:var(--foam);border-radius:2px;overflow:hidden;margin-top:3px}
+.pf{height:100%;border-radius:2px;background:var(--ink3)}
+.pf.r{background:var(--red2)}.pf.a{background:var(--amber2)}
+
+/* MODAL */
+.ov{position:fixed;inset:0;background:rgba(13,27,15,.55);backdrop-filter:blur(3px);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.md{background:var(--snow);border-radius:14px;width:100%;max-width:520px;max-height:92vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 80px rgba(0,0,0,.3)}
+.mh{padding:17px 22px;background:var(--ink);display:flex;align-items:center}
+.mt{font-family:'Playfair Display',serif;font-size:15px;font-weight:600;color:var(--gold3);flex:1}
+.mx{cursor:pointer;color:rgba(255,255,255,.4);font-size:22px;padding:0 4px;line-height:1}.mx:hover{color:#fff}
+.mb{padding:20px 22px;overflow-y:auto;display:flex;flex-direction:column;gap:13px}
+.mf{padding:12px 22px;border-top:1px solid var(--foam);display:flex;gap:7px;justify-content:flex-end}
+.flbl{font-size:9px;font-weight:700;color:var(--sage);text-transform:uppercase;letter-spacing:.8px;display:block;margin-bottom:5px}
+.fi,.fs,.ft{width:100%;padding:9px 11px;border:1.5px solid var(--foam);border-radius:7px;font-family:'IBM Plex Sans',sans-serif;font-size:12.5px;color:var(--ink);background:var(--snow);transition:border-color .15s}
+.fi:focus,.fs:focus,.ft:focus{outline:none;border-color:var(--ink3)}
+.ft{resize:vertical;min-height:65px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+
+/* CALENDAR */
+.cal-nav{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--foam)}
+.cal-m{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:var(--ink);flex:1;text-align:center}
+.cal-btn{width:28px;height:28px;border-radius:50%;border:1px solid var(--foam);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--sage);font-size:14px;transition:all .15s}
+.cal-btn:hover{background:var(--foam);color:var(--ink)}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--foam)}
+.cal-dw{background:#FAFAF8;padding:7px 3px;text-align:center;font-size:9px;font-weight:600;color:var(--sage);text-transform:uppercase;letter-spacing:.7px}
+.cal-d{background:var(--snow);padding:6px 5px;min-height:70px;cursor:pointer;transition:background .1s;position:relative}
+.cal-d:hover{background:#FAFFF6}
+.cal-d.tod{background:#F0FFF4}
+.cal-d.om .cal-n{color:var(--foam)}
+.cal-n{font-size:11px;font-weight:500;color:var(--ink2);margin-bottom:3px;display:inline-block}
+.cal-d.tod .cal-n{background:var(--ink3);color:#fff;border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:10px}
+.cal-e{font-size:8px;padding:1px 4px;border-radius:2px;margin-bottom:1px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.cal-e.r{background:var(--red3);color:var(--red)}
+.cal-e.b{background:var(--blue3);color:var(--blue)}
+.cal-e.g{background:#D1FAE5;color:#064E3B}
+.cal-e.a{background:var(--amber3);color:var(--amber)}
+.cal-e.w{background:var(--amber3);color:var(--amber)}
+.cal-e.p{background:var(--red3);color:var(--red)}
+.cal-e.f{background:var(--foam);color:var(--sage)}
+.cal-e.n{background:#EDE9FE;color:#4C1D95}
+
+/* AGENDA ITEMS */
+.ai{display:flex;gap:12px;padding:11px 15px;background:var(--snow);border-radius:8px;margin-bottom:7px;border:1px solid var(--foam);cursor:pointer;transition:all .15s;align-items:flex-start}
+.ai:hover{border-color:var(--mist);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.ai-time{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mist);min-width:44px;padding-top:2px}
+.ai-bar{width:3px;border-radius:2px;align-self:stretch;flex-shrink:0}
+.ai-title{font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:2px}
+.ai-meta{font-size:10px;color:var(--sage);display:flex;gap:8px;flex-wrap:wrap}
+.ai-acts{display:flex;gap:4px;flex-shrink:0}
+
+/* EDT */
+.ew-grid{display:grid;grid-template-columns:52px repeat(5,1fr);min-width:600px}
+.ew-head{padding:9px 5px;text-align:center;background:#FAFAF8;border-bottom:1px solid var(--foam);border-right:1px solid var(--foam)}
+.ew-dw{font-size:10px;font-weight:600;color:var(--sage);text-transform:uppercase;letter-spacing:.4px}
+.ew-dn{font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--ink);line-height:1}
+.ew-head.tod{background:#F0FFF4}.ew-head.tod .ew-dn{color:var(--ink3)}
+.ew-ts{height:30px;display:flex;align-items:flex-start;justify-content:flex-end;padding:3px 7px 0 0;font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mist);background:#FAFAF8;border-bottom:1px solid var(--foam);border-right:1px solid var(--foam)}
+.ew-cell{height:30px;border-bottom:1px solid #F5F5F0;border-right:1px solid var(--foam);position:relative;cursor:pointer}
+.ew-cell:hover{background:#FAFFF9}
+.ew-cell.tod{background:rgba(45,106,79,.03)}
+.ev-blk{position:absolute;left:2px;right:2px;border-radius:4px;padding:3px 6px;font-size:9px;cursor:pointer;z-index:2;overflow:hidden;transition:filter .15s}
+.ev-blk:hover{filter:brightness(.95)}
+.ev-blk.r{background:linear-gradient(135deg,#FEE2E2,#FECACA);border-left:2px solid var(--red2);color:var(--red)}
+.ev-blk.b{background:linear-gradient(135deg,#DBEAFE,#BFDBFE);border-left:2px solid var(--blue2);color:var(--blue)}
+.ev-blk.w{background:linear-gradient(135deg,#FEF3C7,#FDE68A);border-left:2px solid var(--amber2);color:var(--amber)}
+.ev-blk.g{background:linear-gradient(135deg,#D1FAE5,#A7F3D0);border-left:2px solid #16A34A;color:#064E3B}
+.ev-blk.p{background:linear-gradient(135deg,#FEE2E2,#FCA5A5);border-left:2px solid var(--red2);color:var(--red);font-weight:700}
+.ev-blk.n{background:linear-gradient(135deg,#EDE9FE,#DDD6FE);border-left:2px solid #7C3AED;color:#4C1D95}
+.ev-blk.f{background:var(--foam);border-left:2px solid var(--mist);color:var(--sage)}
+.ev-title{font-weight:600;line-height:1.2}
+.ev-meta{font-size:8px;opacity:.7;margin-top:1px}
+
+/* NOTE CARDS */
+.nc{background:var(--snow);border:1px solid var(--foam);border-radius:10px;padding:16px;cursor:pointer;transition:all .15s;position:relative}
+.nc:hover{box-shadow:0 4px 16px rgba(0,0,0,.08);border-color:var(--mist)}
+.nc-date{font-size:9px;color:var(--mist);font-family:'IBM Plex Mono',monospace;margin-bottom:5px}
+.nc-title{font-size:13px;font-weight:600;color:var(--ink);margin-bottom:5px}
+.nc-text{font-size:11px;color:var(--ink2);line-height:1.55;white-space:pre-wrap}
+.nc-cat{font-size:9px;color:var(--sage);text-transform:uppercase;letter-spacing:.7px;margin-top:8px}
+
+/* STAT BAR */
+.sbar{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.sbar-lbl{font-size:10px;color:var(--ink2);min-width:64px;font-family:'IBM Plex Mono',monospace}
+.sbar-track{flex:1;height:7px;background:var(--foam);border-radius:4px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:4px;background:var(--ink3)}
+.sbar-val{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--sage);min-width:28px;text-align:right}
+
+/* TIMELINE */
+.tl{padding-left:14px;border-left:2px solid var(--foam)}
+.tl-i{position:relative;padding:0 0 14px 18px}
+.tl-d{position:absolute;left:-23px;top:3px;width:10px;height:10px;border-radius:50%;background:var(--ink3);border:2px solid var(--cream)}
+.tl-d.r{background:var(--red2)}.tl-d.a{background:var(--amber2)}.tl-d.g{background:#16A34A}
+.tl-t{font-size:9px;color:var(--mist);font-family:'IBM Plex Mono',monospace;margin-bottom:1px}
+.tl-x{font-size:11px;color:var(--ink2)}
+
+/* TODAY BANNER */
+.tbn{background:linear-gradient(135deg,var(--ink),var(--ink3));color:#fff;border-radius:11px;padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;gap:18px}
+.tbn-day{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;color:var(--gold3)}
+.tbn-date{font-size:10px;color:rgba(255,255,255,.5);margin-top:2px}
+.tbn-next{background:rgba(255,255,255,.08);border-radius:8px;padding:10px 14px;min-width:180px}
+.tbn-nl{font-size:8px;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.8px;margin-bottom:3px}
+.tbn-nv{font-size:11px;font-weight:500;color:#fff}
+.tbn-nt{font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--gold2);margin-top:2px}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.two{grid-template-columns:1fr}.kg{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- TOPBAR -->
+<div class="top">
+  <div class="top-logo">
+    <div class="top-emblem">DG</div>
+    <div>
+      <div class="top-brand-title">DGPA</div>
+      <div class="top-brand-sub">MADRP · Algérie</div>
+    </div>
+  </div>
+  <div class="top-clock" id="clk">--:--:--</div>
+  <div class="top-sp"></div>
+  <div class="top-urg" id="urg-top" onclick="nav('urgences')" style="display:none">
+    <div class="top-urg-dot"></div>
+    <span id="urg-count">0</span> urgence(s)
+  </div>
+  <div class="top-profile">
+    <div class="top-av">L</div>
+    <div>
+      <div class="top-pname">Lotfi — DG DGPA</div>
+      <div class="top-prole">Directeur Général des Productions Agricoles</div>
+    </div>
+  </div>
+</div>
+
+<div class="body">
+<!-- SIDEBAR -->
+<div class="sb">
+  <div class="sb-sec">
+    <div class="sb-lbl">Principal</div>
+    <div class="nav on" id="n-db" onclick="nav('db')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg> Vue d'ensemble</div>
+  </div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Agenda & Temps</div>
+    <div class="nav" id="n-ag" onclick="nav('ag')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Agenda <span class="nb nb-b" id="bg-ag">0</span></div>
+    <div class="nav" id="n-edt" onclick="nav('edt')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> Emploi du temps</div>
+  </div>
+  <div class="sb-div"></div>
+  <div class="sb-sec">
+    <div class="sb-lbl">Gestion</div>
+    <div class="nav" id="n-re" onclick="nav('re')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> Réunions <span class="nb nb-b" id="bg-re">0</span></div>
+    <div class="nav" id="n-co" onclick="nav('co')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> Courriers <span class="nb nb-r" id="bg-co">0</span></div>
+    <div class="nav" id="n-ac" onclick="nav('ac')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg> Actions <span class="nb nb-a" id="bg-ac">0</span></div>
+    <div class="nav" id="n-ur" onclick="nav('ur')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Urgences <span class="nb nb-r" id="bg-ur">0</span></div>
+    <div class="nav" id="n-no" onclick="nav('no')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg> Notes & Mémos</div>
+    <div class="nav" id="n-st" onclick="nav('st')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg> Statistiques</div>
+  </div>
+  <div class="sb-bot">
+    <div class="sb-card">
+      <div class="sb-card-name">Lotfi — DG DGPA</div>
+      <div class="sb-card-role">Direction Générale<br>des Productions Agricoles<br>MADRP · Alger</div>
+      <div class="sb-mini">
+        <div><div class="sb-mini-v" id="s-c">0</div><div class="sb-mini-l">Courriers</div></div>
+        <div><div class="sb-mini-v" id="s-a">0</div><div class="sb-mini-l">Actions</div></div>
+        <div><div class="sb-mini-v" id="s-r">0</div><div class="sb-mini-l">Réunions</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main" id="main"></div>
+</div>
+</div>
+
+<!-- MODALS -->
+<div class="ov" id="m-ev">
+  <div class="md">
+    <div class="mh"><div class="mt" id="m-ev-t">Nouvel événement</div><div class="mx" onclick="cM('m-ev')">×</div></div>
+    <div class="mb">
+      <input type="hidden" id="ev-id">
+      <div><label class="flbl">Intitulé</label><input class="fi" id="ev-ti" placeholder="Titre..."></div>
+      <div class="fg2">
+        <div><label class="flbl">Date</label><input class="fi" type="date" id="ev-d"></div>
+        <div><label class="flbl">Heure</label><input class="fi" type="time" id="ev-h" value="09:00"></div>
+      </div>
+      <div class="fg2">
+        <div><label class="flbl">Durée</label><select class="fs" id="ev-du"><option value="30">30 min</option><option value="60" selected>1h</option><option value="90">1h30</option><option value="120">2h</option><option value="180">3h</option></select></div>
+        <div><label class="flbl">Type</label><select class="fs" id="ev-ty"><option value="r">Réunion</option><option value="b">Audience</option><option value="w">Travaux</option><option value="g">Coordination</option><option value="p">Prioritaire</option><option value="n">Autre</option><option value="f">Pause</option></select></div>
+      </div>
+      <div><label class="flbl">Lieu</label><input class="fi" id="ev-li" placeholder="Salle, visio..."></div>
+      <div><label class="flbl">Participants</label><input class="fi" id="ev-pa" placeholder="Noms ou fonctions..."></div>
+      <div><label class="flbl">Notes</label><textarea class="ft" id="ev-no" placeholder="Ordre du jour..."></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-g" onclick="cM('m-ev')">Annuler</button><button class="btn btn-p" onclick="saveEv()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-co">
+  <div class="md">
+    <div class="mh"><div class="mt" id="m-co-t">Nouveau courrier</div><div class="mx" onclick="cM('m-co')">×</div></div>
+    <div class="mb">
+      <input type="hidden" id="co-id">
+      <div><label class="flbl">Objet</label><input class="fi" id="co-ob" placeholder="Objet..."></div>
+      <div class="fg2">
+        <div><label class="flbl">Type</label><select class="fs" id="co-ty"><option>Entrant</option><option>Sortant</option><option>Interne</option><option>Note de service</option></select></div>
+        <div><label class="flbl">Direction</label><select class="fs" id="co-di"><option>DPRFV</option><option>DPRFA</option><option>DVPPA</option><option>DFRI</option><option>DVTACC</option><option>Externe</option></select></div>
+      </div>
+      <div class="fg2">
+        <div><label class="flbl">Priorité</label><select class="fs" id="co-pr"><option>Urgente</option><option>Haute</option><option selected>Normale</option><option>Basse</option></select></div>
+        <div><label class="flbl">Statut</label><select class="fs" id="co-st"><option>Nouveau</option><option>En traitement</option><option>En attente</option><option>Clôturé</option></select></div>
+      </div>
+      <div><label class="flbl">Expéditeur / Destinataire</label><input class="fi" id="co-ex" placeholder="Entité..."></div>
+      <div class="fg2">
+        <div><label class="flbl">Date réception</label><input class="fi" type="date" id="co-da"></div>
+        <div><label class="flbl">Échéance</label><input class="fi" type="date" id="co-ec"></div>
+      </div>
+      <div><label class="flbl">Observations</label><textarea class="ft" id="co-os"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-g" onclick="cM('m-co')">Annuler</button><button class="btn btn-p" onclick="saveCo()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-ac">
+  <div class="md">
+    <div class="mh"><div class="mt" id="m-ac-t">Nouvelle action</div><div class="mx" onclick="cM('m-ac')">×</div></div>
+    <div class="mb">
+      <input type="hidden" id="ac-id">
+      <div><label class="flbl">Intitulé</label><input class="fi" id="ac-ti" placeholder="Description..."></div>
+      <div class="fg2">
+        <div><label class="flbl">Direction</label><select class="fs" id="ac-di"><option>DPRFV</option><option>DPRFA</option><option>DVPPA</option><option>DFRI</option><option>DVTACC</option><option>DG</option></select></div>
+        <div><label class="flbl">Responsable</label><input class="fi" id="ac-re" placeholder="Nom/fonction..."></div>
+      </div>
+      <div class="fg2">
+        <div><label class="flbl">Priorité</label><select class="fs" id="ac-pr"><option>Urgente</option><option>Haute</option><option selected>Normale</option></select></div>
+        <div><label class="flbl">Échéance</label><input class="fi" type="date" id="ac-ec"></div>
+      </div>
+      <div class="fg2">
+        <div><label class="flbl">Statut</label><select class="fs" id="ac-st"><option>Nouveau</option><option>En traitement</option><option>En attente</option><option>Clôturé</option></select></div>
+        <div><label class="flbl">Avancement %</label><input class="fi" type="number" id="ac-av" min="0" max="100" value="0"></div>
+      </div>
+      <div><label class="flbl">Notes</label><textarea class="ft" id="ac-no"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-g" onclick="cM('m-ac')">Annuler</button><button class="btn btn-p" onclick="saveAc()">Enregistrer</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-ur">
+  <div class="md" style="max-width:480px">
+    <div class="mh" style="background:var(--red)"><div class="mt">Déclarer une urgence</div><div class="mx" onclick="cM('m-ur')">×</div></div>
+    <div class="mb">
+      <input type="hidden" id="ur-id">
+      <div><label class="flbl">Titre de l'alerte</label><input class="fi" id="ur-ti" placeholder="Titre..."></div>
+      <div class="fg2">
+        <div><label class="flbl">Direction</label><select class="fs" id="ur-di"><option>DPRFV</option><option>DPRFA</option><option>DVPPA</option><option>DFRI</option><option>DVTACC</option><option>TOUTES</option></select></div>
+        <div><label class="flbl">Niveau</label><select class="fs" id="ur-ni"><option>CRITIQUE</option><option>HAUTE</option><option>NORMALE</option></select></div>
+      </div>
+      <div class="fg2">
+        <div><label class="flbl">Délai max</label><input class="fi" id="ur-de" placeholder="24h, 48h..."></div>
+        <div><label class="flbl">Statut</label><select class="fs" id="ur-st"><option>Active</option><option>En cours</option><option>Résolue</option></select></div>
+      </div>
+      <div><label class="flbl">Description & action requise</label><textarea class="ft" id="ur-ds" style="min-height:80px"></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-g" onclick="cM('m-ur')">Annuler</button><button class="btn btn-r" onclick="saveUr()">Déclarer</button></div>
+  </div>
+</div>
+
+<div class="ov" id="m-no">
+  <div class="md" style="max-width:480px">
+    <div class="mh"><div class="mt" id="m-no-t">Nouvelle note</div><div class="mx" onclick="cM('m-no')">×</div></div>
+    <div class="mb">
+      <input type="hidden" id="no-id">
+      <div><label class="flbl">Titre</label><input class="fi" id="no-ti" placeholder="Sujet..."></div>
+      <div><label class="flbl">Catégorie</label><select class="fs" id="no-ca"><option>Mémo</option><option>Décision</option><option>Instruction</option><option>Compte rendu</option><option>Observation</option></select></div>
+      <div><label class="flbl">Contenu</label><textarea class="ft" id="no-tx" style="min-height:110px" placeholder="Rédiger..."></textarea></div>
+    </div>
+    <div class="mf"><button class="btn btn-g" onclick="cM('m-no')">Annuler</button><button class="btn btn-p" onclick="saveNo()">Enregistrer</button></div>
+  </div>
+</div>
+
+<script>
+const td=()=>new Date().toISOString().split('T')[0];
+const fmt=d=>{if(!d)return'—';const p=d.split('-');return`${p[2]}/${p[1]}/${p[0]}`};
+const fFr=d=>{if(!d)return'';return new Date(d+'T00:00:00').toLocaleDateString('fr-DZ',{weekday:'long',day:'numeric',month:'long',year:'numeric'})};
+
+let D={
+  page:'db',nid:100,
+  calY:new Date().getFullYear(),calM:new Date().getMonth(),
+  edtD:td(),
+  evs:[
+    {id:1,ti:'Réunion interministérielle CIMA',d:'2026-03-28',h:'09:00',du:180,ty:'p',li:'Salle Conseil MADRP',pa:'Min. Agriculture, Min. Industrie, Min. Finances',no:'Normes, homologation, financement parc'},
+    {id:2,ti:'Suivi importation ovins Aïd El Adha',d:'2026-03-25',h:'10:00',du:120,ty:'r',li:'Salle DGPA',pa:'Dir. DPRFA, DSV, Opérateurs',no:'Valider protocole quarantaine'},
+    {id:3,ti:'Coordination hebdomadaire DGPA',d:'2026-03-24',h:'09:00',du:90,ty:'g',li:'Salle DG',pa:'5 Directeurs DGPA',no:''},
+    {id:4,ti:'Briefing cabinet',d:'2026-03-24',h:'08:00',du:30,ty:'w',li:'Bureau DG',pa:'Cabinet',no:''},
+    {id:5,ti:'Signature courriers prioritaires',d:'2026-03-24',h:'14:00',du:90,ty:'w',li:'Bureau DG',pa:'',no:''},
+    {id:6,ti:'CA AGRODRIVE SPA',d:'2026-04-10',h:'14:00',du:120,ty:'r',li:'Siège AGRODIV',pa:'PDG AGRODIV, Directeurs',no:'Architecture 5 directions'},
+    {id:7,ti:'Présentation bilan T1 — Premier Ministre',d:'2026-04-22',h:'10:00',du:120,ty:'p',li:'Gouvernement',pa:'Premier Ministre',no:'Programme Aïd'},
+    {id:8,ti:'Révision loi élevage',d:'2026-04-01',h:'09:00',du:120,ty:'r',li:'Salle DPRFA',pa:'Dir. DPRFA, Juristes',no:'Version FR/AR'},
+    {id:9,ti:'Déjeuner',d:'2026-03-24',h:'12:30',du:90,ty:'f',li:'',pa:'',no:''},
+    {id:10,ti:'Rédaction note arbitrage mécanisation',d:'2026-03-24',h:'16:00',du:90,ty:'w',li:'Bureau DG',pa:'',no:'181 Mds DA'},
+  ],
+  cos:[
+    {id:1,da:'2026-03-20',ec:'2026-03-22',ob:"Note importation ovins — Aïd 2026",ty:'Entrant',di:'DPRFA',st:'En traitement',pr:'Urgente',ex:'Cabinet Ministre',os:'Coordination DSV requise'},
+    {id:2,da:'2026-03-19',ec:'2026-03-25',ob:"Rapport semences céréales 2025/2026",ty:'Sortant',di:'DPRFV',st:'Clôturé',pr:'Haute',ex:'ITGC',os:''},
+    {id:3,da:'2026-03-18',ec:'2026-03-28',ob:"Instruction identification animale",ty:'Interne',di:'DPRFA',st:'Nouveau',pr:'Haute',ex:'DGPA',os:'Diffusion DSA'},
+    {id:4,da:'2026-03-17',ec:'2026-03-30',ob:"Mise en place CIMA",ty:'Note de service',di:'DVTACC',st:'En traitement',pr:'Haute',ex:'MADRP',os:''},
+    {id:5,da:'2026-03-16',ec:'2026-04-05',ob:"Surfaces irriguées GPI 2026",ty:'Entrant',di:'DPRFV',st:'En attente',pr:'Normale',ex:'Min. Hydraulique',os:''},
+    {id:6,da:'2026-03-15',ec:'2026-04-10',ob:"Financement mécanisation Tiaret",ty:'Entrant',di:'DFRI',st:'Nouveau',pr:'Normale',ex:'DSA Tiaret',os:''},
+  ],
+  acs:[
+    {id:1,da:'2026-03-20',di:'DPRFA',ti:"Finaliser note importation 1M têtes ovins",re:'Dir. DPRFA',pr:'Urgente',st:'En traitement',ec:'2026-04-01',av:65,no:''},
+    {id:2,da:'2026-03-20',di:'DVTACC',ti:"Préparer allocution ouverture CIMA",re:'Cabinet DG',pr:'Urgente',st:'En traitement',ec:'2026-03-28',av:80,no:''},
+    {id:3,da:'2026-03-18',di:'DPRFA',ti:"Réviser projet de loi élevage",re:'Dir. DPRFA',pr:'Haute',st:'En traitement',ec:'2026-04-10',av:45,no:''},
+    {id:4,da:'2026-03-17',di:'DPRFA',ti:"Statistiques cheptel 58 wilayas",re:'DVPPA',pr:'Haute',st:'Nouveau',ec:'2026-04-05',av:0,no:''},
+    {id:5,da:'2026-03-15',di:'DPRFV',ti:"Bilan labours-semailles 2025/2026",re:'Sous-dir. Céréales',pr:'Normale',st:'En traitement',ec:'2026-04-15',av:30,no:''},
+    {id:6,da:'2026-03-14',di:'DFRI',ti:"Dossier financement 181 Mds DA",re:'Dir. DFRI',pr:'Haute',st:'Nouveau',ec:'2026-04-20',av:0,no:''},
+    {id:7,da:'2026-03-10',di:'DVTACC',ti:"Architecture AGRODRIVE SPA",re:'Dir. DVTACC',pr:'Haute',st:'En traitement',ec:'2026-03-30',av:55,no:''},
+  ],
+  urs:[
+    {id:1,da:'2026-03-22',di:'DPRFA',ti:'Insuffisance quarantaine ovins importés',ds:'Capacités Djelfa/Tiaret/Naâma insuffisantes. Action DSV immédiate.',ni:'CRITIQUE',de:'24h',st:'Active'},
+    {id:2,da:'2026-03-21',di:'DVTACC',ti:'Réunion CIMA reportée — convocation urgente',ds:'Nouvelle convocation + fiches à finaliser avant 26/03.',ni:'HAUTE',de:'48h',st:'Active'},
+    {id:3,da:'2026-03-20',di:'DFRI',ti:'Arbitrage budgétaire mécanisation 181 Mds DA',ds:'Dossier nécessite arbitrage interministériel avant Trésor.',ni:'HAUTE',de:'72h',st:'Active'},
+  ],
+  nos:[
+    {id:1,da:'2026-03-22',ti:'Décisions réunion GPI',ca:'Compte rendu',tx:'Programme irrigation complémentaire céréales validé.\nCirculaire DSA à préparer pour le 25/03.\nSuivi mensuel Sous-dir. Irrigation.'},
+    {id:2,da:'2026-03-20',ti:'Instructions directions — semaine',ca:'Instruction',tx:'DPRFA : Finaliser protocole quarantaine avant 23/03.\nDVTACC : Fiches CIMA + allocution avant 26/03.\nDFRI : Annexes dossier mécanisation avant 10/04.'},
+    {id:3,da:'2026-03-18',ti:'Mémo — loi élevage',ca:'Mémo',tx:'Annotations : Art.12 identification, Art.28 quarantaine, Art.45 importation.\nVersion bilingue FR/AR requise.'},
+  ],
+};
+
+// ── CLOCK ──
+const clk=()=>{const n=new Date();document.getElementById('clk').textContent=n.toLocaleString('fr-DZ',{weekday:'short',day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'});};
+clk();setInterval(clk,1000);
+
+// ── HELPERS ──
+const pBdg=p=>{const m={Urgente:'b-u',Haute:'b-h',Normale:'b-n',Basse:'b-b'};return`<span class="bdg ${m[p]||'b-n'}">${p}</span>`;};
+const sBdg=s=>{const m={Nouveau:'b-nw','En traitement':'b-en','Clôturé':'b-cl','En attente':'b-at',Active:'b-u'};return`<span class="bdg ${m[s]||'b-n'}">${s}</span>`;};
+const nBdg=n=>{const m={CRITIQUE:'b-u',HAUTE:'b-h',NORMALE:'b-n'};return`<span class="bdg ${m[n]||'b-n'}">${n}</span>`;};
+const EC={r:'#1E40AF',b:'#1E40AF',w:'#92400E',g:'#065F46',p:'#7F1D1D',n:'#4C1D95',f:'#52796F'};
+const ETL={r:'Réunion',b:'Audience',w:'Travaux',g:'Coordination',p:'Prioritaire',n:'Autre',f:'Pause'};
+
+// ── BADGES ──
+function upd(){
+  const nw=D.cos.filter(c=>c.st==='Nouveau').length;
+  const ac=D.acs.filter(a=>a.st!=='Clôturé').length;
+  const ur=D.urs.filter(u=>u.st==='Active').length;
+  const re=D.evs.filter(e=>e.d>=td()).length;
+  document.getElementById('bg-co').textContent=nw; document.getElementById('bg-co').style.display=nw?'':'none';
+  document.getElementById('bg-ac').textContent=ac; document.getElementById('bg-ac').style.display=ac?'':'none';
+  document.getElementById('bg-ur').textContent=ur; document.getElementById('bg-ur').style.display=ur?'':'none';
+  document.getElementById('bg-re').textContent=re; document.getElementById('bg-re').style.display=re?'':'none';
+  document.getElementById('bg-ag').textContent=re; document.getElementById('bg-ag').style.display=re?'':'none';
+  document.getElementById('s-c').textContent=D.cos.length;
+  document.getElementById('s-a').textContent=D.acs.length;
+  document.getElementById('s-r').textContent=D.evs.length;
+  const ut=document.getElementById('urg-top');
+  document.getElementById('urg-count').textContent=ur;
+  ut.style.display=ur>0?'flex':'none';
+}
+
+// ── NAV ──
+function nav(p){
+  D.page=p;
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  const n=document.getElementById('n-'+p);if(n)n.classList.add('on');
+  const R={db:rDB,ag:rAG,edt:rEDT,re:rRE,co:rCO,ac:rAC,ur:rUR,no:rNO,st:rST};
+  document.getElementById('main').innerHTML=`<div id="pg" style="animation:fadeIn .18s ease">${(R[p]||rDB)()}</div>`;
+  upd();
+}
+const fI=s=>document.getElementById(s);
+const oM=id=>document.getElementById(id).classList.add('open');
+const cM=id=>document.getElementById(id).classList.remove('open');
+
+// ═══════════════════════════ DASHBOARD ═══════════════════════════
+function rDB(){
+  const urg=D.urs.filter(u=>u.st==='Active');
+  const nw=D.cos.filter(c=>c.st==='Nouveau').length;
+  const ac=D.acs.filter(a=>a.st==='En traitement').length;
+  const avg=D.acs.length?Math.round(D.acs.reduce((s,a)=>s+a.av,0)/D.acs.length):0;
+  const todE=D.evs.filter(e=>e.d===td()).sort((a,b)=>a.h>b.h?1:-1);
+  const nxt=D.evs.filter(e=>e.d>=td()).sort((a,b)=>a.d>b.d||a.d===b.d&&a.h>b.h?1:-1)[0];
+  const uCards=urg.slice(0,3).map(u=>`<div class="uc ${u.ni==='CRITIQUE'?'crit':u.ni==='HAUTE'?'hau':'nor'}">
+    <div class="up"></div>
+    <div class="uc-body" style="flex:1"><div class="ut">${u.ti}</div><div class="um">${nBdg(u.ni)} · ${u.di} · Délai : ${u.de}</div></div>
+    <button class="btn btn-sm" style="background:#D1FAE5;color:#064E3B;border:none;flex-shrink:0" onclick="D.urs.find(x=>x.id===${u.id}).st='Résolue';nav('db')">✓ Résolu</button>
+  </div>`).join('');
+  const todTL=todE.slice(0,6).map(e=>`<div class="tl-i"><div class="tl-d ${e.ty==='p'?'r':e.ty==='w'?'a':''}"></div><div class="tl-t">${e.h}</div><div class="tl-x"><strong>${e.ti}</strong>${e.li?' — '+e.li:''}</div></div>`).join('');
+  const rCos=D.cos.slice(0,4).map(c=>`<tr><td>${fmt(c.da)}</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500">${c.ob}</td><td><span class="bdg b-b" style="font-size:8px">${c.di}</span></td><td>${pBdg(c.pr)}</td><td>${sBdg(c.st)}</td></tr>`).join('');
+  return`
+  <div class="tbn">
+    <div><div class="tbn-day">${fFr(td())}</div><div class="tbn-date">Directeur Général des Productions Agricoles · MADRP</div></div>
+    ${nxt?`<div class="tbn-next"><div class="tbn-nl">Prochain événement</div><div class="tbn-nv">${nxt.ti.substring(0,40)}${nxt.ti.length>40?'…':''}</div><div class="tbn-nt">${nxt.d===td()?'Aujourd\'hui':fmt(nxt.d)} · ${nxt.h}</div></div>`:''}
+  </div>
+  <div class="kg">
+    <div class="kc"><div class="kv">${D.cos.length}</div><div class="kl">Courriers</div><div class="ks">${nw} nouveau${nw>1?'x':''}</div></div>
+    <div class="kc r"><div class="kv" style="color:var(--red2)">${urg.length}</div><div class="kl">Urgences</div><div class="ks">Action immédiate</div></div>
+    <div class="kc a"><div class="kv" style="color:var(--amber2)">${ac}</div><div class="kl">Actions en cours</div><div class="ks">Sur ${D.acs.length} total</div></div>
+    <div class="kc g"><div class="kv" style="color:#16A34A">${avg}%</div><div class="kl">Avancement</div><div class="ks">Toutes actions</div></div>
+  </div>
+  ${urg.length?`<div class="card" style="margin-bottom:14px"><div class="ch"><div class="ct" style="color:var(--red2)">⚠ Alertes actives (${urg.length})</div><button class="btn btn-sm" style="background:var(--red3);color:var(--red);border:none" onclick="nav('ur')">Voir tout →</button></div><div style="padding:12px 16px">${uCards}</div></div>`:''}
+  <div class="two">
+    <div>
+      <div class="card"><div class="ch"><div class="ct">Programme du jour</div><button class="btn btn-sm btn-g" onclick="nav('edt')">EDT →</button></div>
+        <div style="padding:14px 16px">${todE.length?`<div class="tl">${todTL}</div>`:'<div style="color:var(--mist);font-size:11px">Aucun événement aujourd\'hui.</div>'}</div></div>
+      <div class="card"><div class="ch"><div class="ct">Derniers courriers</div><button class="btn btn-sm btn-g" onclick="nav('co')">Voir tout →</button></div>
+        <table class="tbl"><thead><tr><th>Date</th><th>Objet</th><th>Dir.</th><th>Priorité</th><th>Statut</th></tr></thead>
+        <tbody>${rCos||'<tr><td colspan="5" class="emp">Aucun courrier</td></tr>'}</tbody></table></div>
+    </div>
+    <div>
+      <div class="card"><div class="ch"><div class="ct">Actions prioritaires</div><button class="btn btn-sm btn-g" onclick="nav('ac')">Voir tout →</button></div>
+        <div style="padding:12px 16px">${D.acs.filter(a=>a.st!=='Clôturé').slice(0,6).map(a=>`
+          <div style="margin-bottom:12px">
+            <div style="display:flex;align-items:center;gap:6px;margin-bottom:3px">
+              <div style="flex:1;font-size:11px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.ti}</div>${pBdg(a.pr)}</div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="font-size:9px;color:var(--mist);min-width:56px">${a.re.substring(0,18)}</span>
+              <div class="pb" style="flex:1"><div class="pf ${a.av<30?'r':a.av<70?'a':''}" style="width:${a.av}%"></div></div>
+              <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--sage);min-width:26px;text-align:right">${a.av}%</span>
+            </div>
+          </div>`).join('')}</div></div>
+      <div class="card"><div class="ch"><div class="ct">Prochaines réunions</div><button class="btn btn-sm btn-g" onclick="nav('ag')">Agenda →</button></div>
+        <div style="padding:4px 0">${D.evs.filter(e=>e.d>=td()).sort((a,b)=>a.d>b.d?1:-1).slice(0,4).map(e=>`
+          <div class="ai"><div class="ai-time">${e.h}</div><div class="ai-bar" style="background:${EC[e.ty]||'var(--mist)'}"></div>
+            <div><div class="ai-title">${e.ti}</div><div class="ai-meta"><span>${fmt(e.d)}</span>${e.li?'<span>📍 '+e.li+'</span>':''}</div></div>
+          </div>`).join('')}</div></div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════ AGENDA ═══════════════════════════
+function rAG(){
+  const M=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+  const DW=['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+  const y=D.calY,m=D.calM;
+  const fd=new Date(y,m,1).getDay(),dm=new Date(y,m+1,0).getDate(),dp=new Date(y,m,0).getDate();
+  let cal='';
+  DW.forEach(d=>cal+=`<div class="cal-dw">${d}</div>`);
+  for(let i=0;i<fd;i++){cal+=`<div class="cal-d om"><div class="cal-n">${dp-fd+1+i}</div></div>`;}
+  for(let d=1;d<=dm;d++){
+    const ds=`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const isT=ds===td();
+    const de=D.evs.filter(e=>e.d===ds).sort((a,b)=>a.h>b.h?1:-1);
+    cal+=`<div class="cal-d${isT?' tod':''}" onclick="oNEvD('${ds}')">
+      <div class="cal-n">${d}</div>
+      ${de.slice(0,3).map(e=>`<div class="cal-e ${e.ty}" title="${e.ti}" onclick="event.stopPropagation();oEE(${e.id})">${e.h} ${e.ti}</div>`).join('')}
+      ${de.length>3?`<div style="font-size:8px;color:var(--sage)">+${de.length-3}</div>`:''}
+    </div>`;
+  }
+  const rem=(7-(fd+dm)%7)%7;
+  for(let i=1;i<=rem;i++) cal+=`<div class="cal-d om"><div class="cal-n">${i}</div></div>`;
+  const up=D.evs.filter(e=>e.d>=td()).sort((a,b)=>a.d>b.d?1:-1).slice(0,8).map(e=>`
+    <div class="ai"><div class="ai-time">${e.h}</div><div class="ai-bar" style="background:${EC[e.ty]}"></div>
+      <div style="flex:1"><div class="ai-title">${e.ti}</div><div class="ai-meta"><span>${fmt(e.d)}</span>${e.li?'<span>'+e.li+'</span>':''}${e.pa?'<span>'+e.pa.substring(0,25)+'</span>':''}</div></div>
+      <div class="ai-acts">
+        <button class="btn btn-sm btn-g" onclick="oEE(${e.id})">✏</button>
+        <button class="btn btn-sm" style="background:var(--red3);color:var(--red);border:none" onclick="D.evs=D.evs.filter(x=>x.id!==${e.id});nav('ag')">✕</button>
+      </div>
+    </div>`).join('');
+  return`
+  <div class="ph"><div><div class="pt">Agenda</div><div class="ps">Calendrier institutionnel DG DGPA</div></div>
+    <div class="pa"><button class="btn btn-p" onclick="oNEv()">+ Événement</button></div></div>
+  <div class="two" style="grid-template-columns:1.5fr 1fr;gap:16px">
+    <div class="card"><div class="cal-nav"><button class="cal-btn" onclick="D.calM--;if(D.calM<0){D.calM=11;D.calY--;}nav('ag')">‹</button><div class="cal-m">${M[m]} ${y}</div><button class="cal-btn" onclick="D.calM++;if(D.calM>11){D.calM=0;D.calY++;}nav('ag')">›</button></div>
+      <div class="cal-g">${cal}</div></div>
+    <div class="card"><div class="ch"><div class="ct">À venir</div></div><div style="padding:5px 0">${up||'<div class="emp">Aucun événement à venir</div>'}</div></div>
+  </div>`;
+}
+
+// ═══════════════════════════ EDT ═══════════════════════════
+function rEDT(){
+  const slots=[];for(let h=7;h<20;h++){slots.push(`${String(h).padStart(2,'0')}:00`);slots.push(`${String(h).padStart(2,'0')}:30`);}
+  const d=new Date(D.edtD+'T00:00:00'),dw=d.getDay(),mo=dw===0?-6:1-dw;
+  const mon=new Date(d);mon.setDate(d.getDate()+mo);
+  const wD=[];for(let i=0;i<5;i++){const dd=new Date(mon);dd.setDate(mon.getDate()+i);wD.push(dd.toISOString().split('T')[0]);}
+  const JR=['Lundi','Mardi','Mercredi','Jeudi','Vendredi'];
+  const sIdx=t=>{const[h2,m2]=t.split(':').map(Number);return Math.max(0,Math.floor((h2*60+m2-7*60)/30));};
+  let gh=`<div class="ew-head" style="border-right:1px solid var(--foam)"><div style="font-size:9px;color:var(--mist)">h</div></div>`;
+  wD.forEach((date,i)=>{const isT=date===td();const dn=new Date(date+'T00:00:00');
+    gh+=`<div class="ew-head${isT?' tod':''}" style="border-right:1px solid var(--foam)"><div class="ew-dw">${JR[i]}</div><div class="ew-dn">${dn.getDate()}</div></div>`;});
+  let gb='';
+  slots.forEach((sl,si)=>{
+    const sh=sl.endsWith(':00');
+    gb+=`<div class="ew-ts" style="height:30px">${sh?sl:''}</div>`;
+    wD.forEach(date=>{
+      const isT=date===td();
+      const se=D.evs.filter(e=>e.d===date&&sIdx(e.h)===si);
+      let cc='';
+      se.forEach(ev=>{const ht=Math.max(1,Math.round(ev.du/30))*30-2;
+        cc+=`<div class="ev-blk ${ev.ty}" style="height:${ht}px" onclick="oEE(${ev.id})" title="${ev.ti}">
+          <div class="ev-title" style="font-size:${ht>30?'9':'8'}px">${ev.ti}</div>
+          ${ht>40?`<div class="ev-meta">${ev.h}${ev.li?' · '+ev.li:''}</div>`:''}
+        </div>`;});
+      gb+=`<div class="ew-cell${isT?' tod':''}">${cc}</div>`;
+    });
+  });
+  return`
+  <div class="ph"><div><div class="pt">Emploi du temps</div><div class="ps">${fmt(wD[0])} — ${fmt(wD[4])}</div></div>
+    <div class="pa">
+      <button class="btn btn-g btn-sm" onclick="const m=new Date(D.edtD+'T00:00:00');m.setDate(m.getDate()-7);D.edtD=m.toISOString().split('T')[0];nav('edt')">‹</button>
+      <button class="btn btn-g btn-sm" onclick="D.edtD=td();nav('edt')">Aujourd'hui</button>
+      <button class="btn btn-g btn-sm" onclick="const m=new Date(D.edtD+'T00:00:00');m.setDate(m.getDate()+7);D.edtD=m.toISOString().split('T')[0];nav('edt')">›</button>
+      <button class="btn btn-p btn-sm" onclick="oNEv()">+ Événement</button>
+    </div></div>
+  <div class="card"><div style="overflow-x:auto"><div class="ew-grid">${gh}${gb}</div></div></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+    ${Object.entries({p:'Prioritaire',r:'Réunion',b:'Audience',w:'Travaux',g:'Coordination',n:'Autre',f:'Pause'}).map(([k,v])=>`<div style="display:flex;align-items:center;gap:4px"><div class="ev-blk ${k}" style="height:12px;width:12px;border-radius:2px;padding:0;position:static;flex-shrink:0"></div><span style="font-size:10px;color:var(--sage)">${v}</span></div>`).join('')}
+  </div>`;
+}
+
+// ═══════════════════════════ REUNIONS ═══════════════════════════
+function rRE(){
+  const av=D.evs.filter(e=>e.d>=td()).sort((a,b)=>a.d>b.d?1:-1);
+  const pa=D.evs.filter(e=>e.d<td()).sort((a,b)=>a.d<b.d?1:-1);
+  const rc=e=>`<div class="ai"><div style="min-width:52px;text-align:center">
+    <div style="font-family:'Playfair Display',serif;font-size:17px;font-weight:600;color:var(--ink);line-height:1">${new Date(e.d+'T00:00:00').getDate()}</div>
+    <div style="font-size:9px;color:var(--sage);text-transform:uppercase">${new Date(e.d+'T00:00:00').toLocaleDateString('fr-DZ',{month:'short'})}</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--mist);margin-top:2px">${e.h}</div></div>
+    <div class="ai-bar" style="background:${EC[e.ty]||'var(--mist)'}"></div>
+    <div style="flex:1"><div class="ai-title">${e.ti}</div>
+      <div class="ai-meta">${e.li?'<span>📍 '+e.li+'</span>':''}<span>⏱ ${e.du}min</span><span>${ETL[e.ty]||''}</span></div>
+      ${e.pa?`<div style="font-size:9px;color:var(--mist);margin-top:2px">👥 ${e.pa}</div>`:''}
+      ${e.no?`<div style="font-size:10px;color:var(--sage);margin-top:3px;font-style:italic">${e.no}</div>`:''}
+    </div>
+    <div class="ai-acts"><button class="btn btn-sm btn-g" onclick="oEE(${e.id})">✏</button>
+      <button class="btn btn-sm" style="background:var(--red3);color:var(--red);border:none" onclick="D.evs=D.evs.filter(x=>x.id!==${e.id});nav('re')">✕</button></div>
+  </div>`;
+  return`
+  <div class="ph"><div><div class="pt">Réunions</div><div class="ps">${av.length} à venir · ${pa.length} tenues</div></div>
+    <div class="pa"><button class="btn btn-p" onclick="oNEv()">+ Planifier</button></div></div>
+  <div class="card"><div class="ch"><div class="ct">À venir (${av.length})</div></div><div style="padding:5px 0">${av.length?av.map(rc).join(''):'<div class="emp">Aucune réunion planifiée</div>'}</div></div>
+  ${pa.length?`<div class="card"><div class="ch"><div class="ct" style="color:var(--sage)">Passées (${pa.length})</div></div><div style="padding:5px 0">${pa.slice(0,5).map(rc).join('')}</div></div>`:''}`;
+}
+
+// ═══════════════════════════ COURRIERS ═══════════════════════════
+function rCO(){
+  const rows=D.cos.map(c=>`<tr>
+    <td style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--mist)">#${String(c.id).padStart(4,'0')}</td>
+    <td>${fmt(c.da)}</td>
+    <td style="max-width:220px"><div style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${c.ob}</div><div style="font-size:9px;color:var(--mist)">${c.ty} · ${c.ex}</div></td>
+    <td><span class="bdg b-b" style="font-size:8px">${c.di}</span></td>
+    <td>${pBdg(c.pr)}</td>
+    <td>${sBdg(c.st)}</td>
+    <td>${fmt(c.ec)}</td>
+    <td><div style="display:flex;gap:3px">
+      <button class="btn btn-sm btn-g" style="padding:4px 8px" onclick="oCOE(${c.id})">✏</button>
+      <button class="btn btn-sm" style="background:var(--red3);color:var(--red);border:none;padding:4px 8px" onclick="D.cos=D.cos.filter(x=>x.id!==${c.id});nav('co')">✕</button>
+      ${c.st!=='Clôturé'?`<button class="btn btn-sm" style="background:#D1FAE5;color:#064E3B;border:none;padding:4px 8px" onclick="D.cos.find(x=>x.id===${c.id}).st='Clôturé';nav('co')">✓</button>`:''}
+    </div></td></tr>`).join('');
+  return`
+  <div class="ph"><div><div class="pt">Courriers</div><div class="ps">${D.cos.length} courriers · ${D.cos.filter(c=>c.st==='Nouveau').length} nouveaux</div></div>
+    <div class="pa"><button class="btn btn-p" onclick="oNCO()">+ Nouveau</button></div></div>
+  <div class="card"><div class="ch"><div class="ct">Registre des courriers</div></div>
+    <table class="tbl"><thead><tr><th>Réf.</th><th>Date</th><th>Objet</th><th>Dir.</th><th>Priorité</th><th>Statut</th><th>Échéance</th><th>Actions</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="8" class="emp">Aucun courrier</td></tr>'}</tbody></table></div>`;
+}
+
+// ═══════════════════════════ ACTIONS ═══════════════════════════
+function rAC(){
+  const rows=D.acs.map(a=>`<tr>
+    <td style="max-width:220px"><div style="font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${a.ti}</div><div style="font-size:9px;color:var(--mist)">${a.re}</div></td>
+    <td><span class="bdg b-b" style="font-size:8px">${a.di}</span></td>
+    <td>${pBdg(a.pr)}</td>
+    <td>${sBdg(a.st)}</td>
+    <td>${fmt(a.ec)}</td>
+    <td style="min-width:80px"><div style="display:flex;align-items:center;gap:5px">
+      <div class="pb" style="width:55px"><div class="pf ${a.av<30?'r':a.av<70?'a':''}" style="width:${a.av}%"></div></div>
+      <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;color:var(--sage)">${a.av}%</span></div></td>
+    <td><div style="display:flex;gap:3px">
+      <button class="btn btn-sm btn-g" style="padding:4px 8px" onclick="oACE(${a.id})">✏</button>
+      <button class="btn btn-sm" style="background:var(--red3);color:var(--red);border:none;padding:4px 8px" onclick="D.acs=D.acs.filter(x=>x.id!==${a.id});nav('ac')">✕</button>
+    </div></td></tr>`).join('');
+  return`
+  <div class="ph"><div><div class="pt">Actions & Tâches</div><div class="ps">${D.acs.filter(a=>a.st!=='Clôturé').length} actives</div></div>
+    <div class="pa"><button class="btn btn-p" onclick="oNAC()">+ Nouvelle</button></div></div>
+  <div class="card"><div class="ch"><div class="ct">Plan d'actions institutionnel</div></div>
+    <table class="tbl"><thead><tr><th>Intitulé</th><th>Dir.</th><th>Priorité</th><th>Statut</th><th>Échéance</th><th>Avancement</th><th>Actions</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="7" class="emp">Aucune action</td></tr>'}</tbody></table></div>`;
+}
+
+// ═══════════════════════════ URGENCES ═══════════════════════════
+function rUR(){
+  const ac=D.urs.filter(u=>u.st==='Active'),rs=D.urs.filter(u=>u.st!=='Active');
+  const uc=u=>`<div class="uc ${u.ni==='CRITIQUE'?'crit':u.ni==='HAUTE'?'hau':'nor'}">
+    <div class="up"></div>
+    <div style="flex:1">
+      <div style="display:flex;align-items:flex-start;gap:7px;margin-bottom:4px"><div class="ut" style="flex:1">${u.ti}</div>${nBdg(u.ni)}<span class="bdg b-b" style="font-size:8px">${u.di}</span></div>
+      <div style="font-size:11px;color:var(--ink2);margin-bottom:4px">${u.ds}</div>
+      <div class="um">Délai : ${u.de} · ${fmt(u.da)}</div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:4px;flex-shrink:0">
+      <button class="btn btn-sm btn-g" onclick="oURE(${u.id})">✏</button>
+      <button class="btn btn-sm" style="background:#D1FAE5;color:#064E3B;border:none" onclick="D.urs.find(x=>x.id===${u.id}).st='Résolue';nav('ur')">✓ Résolu</button>
+    </div>
+  </div>`;
+  return`
+  <div class="ph"><div><div class="pt">Urgences & Alertes</div><div class="ps">${ac.length} alerte${ac.length>1?'s':''} active${ac.length>1?'s':''}</div></div>
+    <div class="pa"><button class="btn btn-r" onclick="oNUR()">⚠ Déclarer urgence</button></div></div>
+  ${ac.length?`<div style="margin-bottom:16px">${ac.map(uc).join('')}</div>`:`<div class="card" style="padding:36px;text-align:center;margin-bottom:16px"><div style="font-size:28px;margin-bottom:6px">✓</div><div style="color:var(--mist)">Aucune urgence active</div></div>`}
+  ${rs.length?`<div class="card"><div class="ch"><div class="ct" style="color:var(--sage)">Résolues (${rs.length})</div></div><div style="padding:10px 16px">${rs.map(u=>`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--foam)"><div style="flex:1;font-size:11px;color:var(--sage)">${u.ti}</div><span class="bdg b-cl">Résolue</span></div>`).join('')}</div></div>`:''}`;
+}
+
+// ═══════════════════════════ NOTES ═══════════════════════════
+function rNO(){
+  return`
+  <div class="ph"><div><div class="pt">Notes & Mémos</div><div class="ps">${D.nos.length} note${D.nos.length>1?'s':''}</div></div>
+    <div class="pa"><button class="btn btn-p" onclick="oNNO()">+ Nouvelle note</button></div></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px">
+    ${D.nos.map(n=>`<div class="nc" onclick="oNOE(${n.id})">
+      <div class="nc-date">${fmt(n.da)}</div>
+      <div class="nc-title">${n.ti}</div>
+      <div class="nc-text">${n.tx.substring(0,130)}${n.tx.length>130?'…':''}</div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px">
+        <div class="nc-cat">${n.ca}</div>
+        <button class="btn btn-sm" style="background:var(--red3);color:var(--red);border:none;padding:3px 7px" onclick="event.stopPropagation();D.nos=D.nos.filter(x=>x.id!==${n.id});nav('no')">✕</button>
+      </div>
+    </div>`).join('')}
+    ${D.nos.length===0?'<div style="color:var(--mist);font-size:12px;padding:16px">Aucune note.</div>':''}
+  </div>`;
+}
+
+// ═══════════════════════════ STATS ═══════════════════════════
+function rST(){
+  const dirs=['DPRFV','DPRFA','DVPPA','DFRI','DVTACC'];
+  const ds=dirs.map(d=>({code:d,c:D.cos.filter(x=>x.di===d).length,a:D.acs.filter(x=>x.di===d).length,u:D.urs.filter(x=>x.di===d).length,avg:D.acs.filter(x=>x.di===d).length?Math.round(D.acs.filter(x=>x.di===d).reduce((s,a)=>s+a.av,0)/D.acs.filter(x=>x.di===d).length):0}));
+  const mx=Math.max(...ds.map(d=>d.c),1);
+  return`
+  <div class="ph"><div><div class="pt">Statistiques</div><div class="ps">Tableau de bord analytique DG</div></div></div>
+  <div class="kg">
+    <div class="kc"><div class="kv">${D.cos.length}</div><div class="kl">Courriers</div><div class="ks">${D.cos.filter(c=>c.st==='Clôturé').length} clôturés</div></div>
+    <div class="kc a"><div class="kv">${D.acs.length}</div><div class="kl">Actions</div><div class="ks">${D.acs.filter(a=>a.st==='Clôturé').length} terminées</div></div>
+    <div class="kc r"><div class="kv">${D.urs.filter(u=>u.st==='Active').length}</div><div class="kl">Urgences actives</div></div>
+    <div class="kc g"><div class="kv">${D.evs.filter(e=>e.d>=td()).length}</div><div class="kl">Réunions à venir</div></div>
+  </div>
+  <div class="two">
+    <div class="card"><div class="ch"><div class="ct">Courriers par direction</div></div><div style="padding:18px 20px">${ds.map(d=>`<div class="sbar"><div class="sbar-lbl">${d.code}</div><div class="sbar-track"><div class="sbar-fill" style="width:${Math.round(d.c/mx*100)}%"></div></div><div class="sbar-val">${d.c}</div></div>`).join('')}</div></div>
+    <div class="card"><div class="ch"><div class="ct">Avancement par direction</div></div><div style="padding:18px 20px">${ds.map(d=>`<div class="sbar"><div class="sbar-lbl">${d.code}</div><div class="sbar-track"><div class="sbar-fill" style="width:${d.avg}%;background:${d.avg<30?'var(--red2)':d.avg<70?'var(--amber2)':'var(--ink3)'}"></div></div><div class="sbar-val">${d.avg}%</div></div>`).join('')}</div></div>
+    <div class="card"><div class="ch"><div class="ct">Priorités</div></div><div style="padding:14px 18px">${['Urgente','Haute','Normale'].map(p=>{const n=D.cos.filter(c=>c.pr===p).length+D.acs.filter(a=>a.pr===p).length;const tot=D.cos.length+D.acs.length||1;const pct=Math.round(n/tot*100);return`<div style="margin-bottom:11px"><div style="display:flex;justify-content:space-between;margin-bottom:3px"><span style="font-size:11px;font-weight:500">${p}</span><span style="font-size:10px;color:var(--sage)">${n} (${pct}%)</span></div><div class="pb" style="height:6px"><div class="pf ${p==='Urgente'?'r':p==='Haute'?'a':''}" style="width:${pct}%"></div></div></div>`;}).join('')}</div></div>
+    <div class="card"><div class="ch"><div class="ct">Synthèse par direction</div></div>
+      <table class="tbl"><thead><tr><th>Dir.</th><th style="text-align:center">Courriers</th><th style="text-align:center">Actions</th><th style="text-align:center">Avancement</th><th style="text-align:center">Urgences</th></tr></thead>
+      <tbody>${ds.map(d=>`<tr><td><strong style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:var(--ink3)">${d.code}</strong></td><td style="text-align:center">${d.c}</td><td style="text-align:center">${d.a}</td><td style="text-align:center;font-family:'IBM Plex Mono',monospace;font-size:11px">${d.avg}%</td><td style="text-align:center">${d.u?`<span class="bdg b-u">${d.u}</span>`:'—'}</td></tr>`).join('')}</tbody></table></div>
+  </div>`;
+}
+
+// ═══════════════════════════ MODAL HELPERS ═══════════════════════════
+function oNEv(){fI('ev-id').value='';fI('m-ev-t').textContent='Nouvel événement';['ev-ti','ev-li','ev-pa','ev-no'].forEach(i=>fI(i).value='');fI('ev-d').value=td();fI('ev-h').value='09:00';fI('ev-du').value='60';fI('ev-ty').value='r';oM('m-ev');}
+function oNEvD(date){oNEv();fI('ev-d').value=date;}
+function oEE(id){const e=D.evs.find(x=>x.id===id);if(!e)return;fI('ev-id').value=id;fI('m-ev-t').textContent='Modifier événement';fI('ev-ti').value=e.ti;fI('ev-d').value=e.d;fI('ev-h').value=e.h;fI('ev-du').value=e.du;fI('ev-ty').value=e.ty;fI('ev-li').value=e.li||'';fI('ev-pa').value=e.pa||'';fI('ev-no').value=e.no||'';oM('m-ev');}
+function saveEv(){const eid=parseInt(fI('ev-id').value);const o={ti:fI('ev-ti').value.trim(),d:fI('ev-d').value,h:fI('ev-h').value,du:parseInt(fI('ev-du').value),ty:fI('ev-ty').value,li:fI('ev-li').value.trim(),pa:fI('ev-pa').value.trim(),no:fI('ev-no').value.trim()};if(!o.ti){alert('Intitulé requis.');return;}if(eid){const i=D.evs.findIndex(e=>e.id===eid);if(i>=0)D.evs[i]={...D.evs[i],...o};}else D.evs.push({id:D.nid++,...o});cM('m-ev');nav(D.page);}
+
+function oNCO(){fI('co-id').value='';fI('m-co-t').textContent='Nouveau courrier';['co-ob','co-ex','co-os'].forEach(i=>fI(i).value='');fI('co-da').value=td();fI('co-ec').value='';fI('co-pr').value='Normale';fI('co-st').value='Nouveau';oM('m-co');}
+function oCOE(id){const c=D.cos.find(x=>x.id===id);if(!c)return;fI('co-id').value=id;fI('m-co-t').textContent='Modifier courrier';fI('co-ob').value=c.ob;fI('co-ty').value=c.ty;fI('co-di').value=c.di;fI('co-pr').value=c.pr;fI('co-st').value=c.st;fI('co-ex').value=c.ex;fI('co-da').value=c.da;fI('co-ec').value=c.ec||'';fI('co-os').value=c.os||'';oM('m-co');}
+function saveCo(){const eid=parseInt(fI('co-id').value);const o={ob:fI('co-ob').value.trim(),ty:fI('co-ty').value,di:fI('co-di').value,pr:fI('co-pr').value,st:fI('co-st').value,ex:fI('co-ex').value.trim(),da:fI('co-da').value,ec:fI('co-ec').value,os:fI('co-os').value.trim()};if(!o.ob){alert('Objet requis.');return;}if(eid){const i=D.cos.findIndex(c=>c.id===eid);if(i>=0)D.cos[i]={...D.cos[i],...o};}else D.cos.push({id:D.nid++,...o});cM('m-co');nav('co');}
+
+function oNAC(){fI('ac-id').value='';fI('m-ac-t').textContent='Nouvelle action';['ac-ti','ac-re','ac-no'].forEach(i=>fI(i).value='');fI('ac-pr').value='Normale';fI('ac-st').value='Nouveau';fI('ac-av').value='0';fI('ac-ec').value='';oM('m-ac');}
+function oACE(id){const a=D.acs.find(x=>x.id===id);if(!a)return;fI('ac-id').value=id;fI('m-ac-t').textContent='Modifier action';fI('ac-ti').value=a.ti;fI('ac-di').value=a.di;fI('ac-re').value=a.re;fI('ac-pr').value=a.pr;fI('ac-st').value=a.st;fI('ac-av').value=a.av;fI('ac-ec').value=a.ec;fI('ac-no').value=a.no||'';oM('m-ac');}
+function saveAc(){const eid=parseInt(fI('ac-id').value);const o={ti:fI('ac-ti').value.trim(),di:fI('ac-di').value,re:fI('ac-re').value.trim(),pr:fI('ac-pr').value,st:fI('ac-st').value,av:parseInt(fI('ac-av').value)||0,ec:fI('ac-ec').value,no:fI('ac-no').value.trim()};if(!o.ti){alert('Intitulé requis.');return;}if(eid){const i=D.acs.findIndex(a=>a.id===eid);if(i>=0)D.acs[i]={...D.acs[i],...o};}else D.acs.push({id:D.nid++,...o,da:td()});cM('m-ac');nav('ac');}
+
+function oNUR(){fI('ur-id').value='';['ur-ti','ur-de','ur-ds'].forEach(i=>fI(i).value='');fI('ur-ni').value='HAUTE';fI('ur-st').value='Active';oM('m-ur');}
+function oURE(id){const u=D.urs.find(x=>x.id===id);if(!u)return;fI('ur-id').value=id;fI('ur-ti').value=u.ti;fI('ur-di').value=u.di;fI('ur-ni').value=u.ni;fI('ur-de').value=u.de;fI('ur-st').value=u.st;fI('ur-ds').value=u.ds;oM('m-ur');}
+function saveUr(){const eid=parseInt(fI('ur-id').value);const o={ti:fI('ur-ti').value.trim(),di:fI('ur-di').value,ni:fI('ur-ni').value,de:fI('ur-de').value.trim(),st:fI('ur-st').value,ds:fI('ur-ds').value.trim(),da:td()};if(!o.ti){alert('Titre requis.');return;}if(eid){const i=D.urs.findIndex(u=>u.id===eid);if(i>=0)D.urs[i]={...D.urs[i],...o};}else D.urs.push({id:D.nid++,...o});cM('m-ur');nav('ur');}
+
+function oNNO(){fI('no-id').value='';fI('m-no-t').textContent='Nouvelle note';['no-ti','no-tx'].forEach(i=>fI(i).value='');fI('no-ca').value='Mémo';oM('m-no');}
+function oNOE(id){const n=D.nos.find(x=>x.id===id);if(!n)return;fI('no-id').value=id;fI('m-no-t').textContent='Modifier la note';fI('no-ti').value=n.ti;fI('no-ca').value=n.ca;fI('no-tx').value=n.tx;oM('m-no');}
+function saveNo(){const eid=parseInt(fI('no-id').value);const o={ti:fI('no-ti').value.trim(),ca:fI('no-ca').value,tx:fI('no-tx').value.trim(),da:td()};if(!o.ti){alert('Titre requis.');return;}if(eid){const i=D.nos.findIndex(n=>n.id===eid);if(i>=0)D.nos[i]={...D.nos[i],...o};}else D.nos.unshift({id:D.nid++,...o});cM('m-no');nav('no');}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov').forEach(o=>o.classList.remove('open'));});
+
+// ── INIT ──
+nav('db');
+</script>
+<style>@keyframes fadeIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}</style>
+</body>
+</html>
